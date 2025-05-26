@@ -93,7 +93,7 @@ Non sarà richiesto:
 - di scrivere comandi da console;
 - di gestire autenticazione o autorizzazione.
 
-È consentito, ma non dovrebbe essere necessario, scaricare altri pacchetti o bundle tramite composer, a meno che questi non forniscano interamente una funzionalità che sarebbe oggetto di esame (ad esempio, l'utilizzo di [EasyAdmin](https://github.com/EasyCorp/EasyAdminBundle) non è consentito in sede di esame. Se in dubbio, contattare l'insegnante.
+È consentito, ma non dovrebbe essere necessario, scaricare altri pacchetti o bundle tramite composer, a meno che questi non forniscano interamente una funzionalità che sarebbe oggetto di esame (ad esempio, l'utilizzo di [EasyAdmin](https://github.com/EasyCorp/EasyAdminBundle) non è consentito in sede di esame). Se in dubbio, contattare l'insegnante.
 
 La suddivisione del codice di gestione dei form in `Intent` (o `Command` o altro nome affine) e `IntentHandler` (o `CommandHandler` o altro nome affine), come vista a lezione, è facoltativa.
 
