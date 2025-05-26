@@ -20,7 +20,6 @@ problema delle N+1 query.
 - Ricezione di input dall'esterno: definizione di form e il **Composite** pattern. Vincoli e validatori, applicazioni delle regole di validazione. Il pattern **Data Transfer Object**.
 - Principi **SOLID**, il container di iniezione delle dipendenze, definizione di servizi.
 - Il testing del software: la piramide dei test. **PHPUnit** e i test unitari. Oggetti **test doubles** e mocking. Test di integrazione e funzionali. Gestione del database e delle dipendenze esterne.
-- Struttura di una API stile REST: i 6 vincoli delle interfacce REST, la reificazione. Swagger / OpenAPI per documentare API REST.
 - Autenticazione e autorizzazione: il firewall, i permessi e la gestione degli utenti.
 
 # Struttura delle lezioni
@@ -31,17 +30,86 @@ I primi minuti di ogni lezione (tranne la prima, per ovvie ragioni), faremo un b
 Al termine di ogni lezione, la branch master verrà aggiornata per permettere ad eventuali assenti di recuperare quanto fatto in aula.
 
 # Modalità d'esame
-L'esame sarà composto da un progetto individuale. A meno di evidenti irregolarità con la prova pratica, non sarà richiesta una prova orale in cui presentare il progetto. Ogni studente dovrà concordare con l'insegnante il tipo di progetto e la modalità di consegna, subito prima o subito dopo essersi iscritto/a all'appello di esame. A meno di richieste specifiche dagli studenti, il progetto sarà un'applicazione simile a quella vista a lezione.
+L'esame sarà composto da un progetto individuale. A meno di evidenti irregolarità con la prova pratica, non sarà richiesta una prova orale in cui presentare il progetto. Ogni studente dovrà concordare con l'insegnante il tipo di progetto e comunicare il proprio username github per consentire la predisposizione del repository dove caricare il codice. Tali dettagli vanno concordati, subito prima o subito dopo l'iscrizione all'appello di esame. A meno di richieste specifiche dagli studenti, il progetto sarà un'applicazione simile a quella vista a lezione.
 
-La data dell'appello sarà considerata la data entro la quale il progetto deve essere consegnato. Il progetto può essere consegnato dal momento dopo l'iscrizione fino alle 18:00 (ora di Roma) della data di appello.
+# Iscrizione all'esame
+La data dell'appello così come presentata sul sito delle Segreterie On Line sarà considerata la data entro la quale il progetto deve essere consegnato. Il progetto può essere consegnato dal momento dopo l'iscrizione fino alle 18:00 (ora di Roma) della data di appello. Nel caso in cui il progetto non venga consegnato entro la data dell'esame, sarà possibile presentare lo stesso all'appello successivo.
+Le iscrizioni agli appelli d'esame iniziano e terminano rispettivamente circa 30 giorni e 7 giorni prima della data dell'esame indicata sul sito delle Segreterie On Line.
+Al termine della correzione, saranno pubblicati sempre sul sito delle Segreterie On Line le valutazioni degli elaborati degli studenti promossi.
 
 ## Progetto d'esame
-Il progetto d'esame deve essere nella forma di un repository git (su GitHub o BitBucket) completo di history dei commit. Non sarà ritenuta valida una cartella semplice o un repository con una history composta da una manciata di commit. Lo scopo di questa richiesta è solo di verificare che sia stato svolto lavoro nel corso del tempo, non preso un progetto da altrove e incollato in un repository git. Verrà valutato solo il codice attualmente presente nella `HEAD` della branch `master` (o `main`), codice rimosso o modificato nei commit precedenti non sarà considerato. Gli studenti potranno avviare il loro progetto a partire da un repository contenente un ambiente equivalente a quello che si è costruito a lezione, con tutti i pacchetti Composer già installati e configurati, che sarà messo a disposizione dall'insegnante al termine delle lezioni.
+Il progetto d'esame deve essere nella forma di un repository git (su GitHub) completo di history dei commit. Non sarà ritenuta valida una cartella semplice o un repository con una history composta da una manciata di commit. Lo scopo di questa richiesta è solo di verificare che sia stato svolto lavoro nel corso del tempo, non preso un progetto da altrove e incollato in un repository git. Verrà valutato solo il codice attualmente presente nella `HEAD` della branch `master` (o `main`), codice rimosso o modificato nei commit precedenti non sarà considerato. Gli studenti potranno avviare il loro progetto a partire da un repository contenente un ambiente equivalente a quello che si è costruito a lezione, con tutti i pacchetti Composer già installati, messo a disposizione dall'insegnante al termine delle lezioni a [questo indirizzo](https://github.com/RBastianini/labingsoft-seed).
 
-todo
+## Valutazione del progetto
 
-## Elementi valutati
-todo
+### Preparazione dell'ambiente per la valutazione
+Per poter procedere con la valutazione, il progetto sarà inizializzato con i seguenti passaggi:
+1. Clone del repository;
+2. Avvio dell'ambiente di sviluppo `make start`;
+3. Esecuzione della shell nel container `make shell`;
+4. Installazione delle dipendenze `composer install`;
+5. Applicazione delle migrazioni `bin/console doctrine:migrations:migrate`;
+6. Applicazione delle fixture `bin/console doctrine:fixtures:load`.
+7. Esecuzione del browser su localhost:8080.
+Nel caso fossero necessari ulteriori passaggi rispetto a quanto appena illustrato, gli studenti sono tenuti a indicarli dettagliatamente nel `README.md` del loro progetto.
+
+### Linter e analisi statica
+Il primo passaggio della valutazione dell'esame sarà la verifica automatica del codice tramite l'esecuzione di `PHPStan` e `PHP-cs-fixer`. Il repository "seed" contiene già questi due strumenti, configurati come visto a lezione.
+
+È consentito apportare modifiche minori alla configurazione (ad esempio disattivare le  **Yoda conditions** o modificare le regole di indentazione del codice), ma non è consentito disattivare il linting, cambiare l'insieme di regole con uno meno stringente, abbassare la severità di **PHPStan**, ignorare interi file, o altre modifiche che farebbero venir meno l'ultilità degli strumenti.
+
+### Testing manuale
+Il secondo passaggio consisterà nell'interagire con l'applicazione tramite browser, per verificare che la stessa risponda ai requisiti concordati, come ad esempio:
+1. l'applicazione consente di svolgere le azioni prestabilite (esempio: creazione di entità, modifica o rimozione di entità);
+2. l'applicazione non consente di svolgere le azioni prestabilite (esempio: è impossibile creare entità con determinate caratteristiche che la farebbero risultare invalida per i requisiti del progetto);
+3. l'applicazione resiste a semplici tentativi di manomissione (esempio: non è possibile eseguire azioni non consentite o inserire dati che violerebbero le regole di dominio, manipolando il sorgente della pagina al fine di rimuovere validazione client-side o modificando manualmente gli URL generati dall'applicazione).
+
+Per i casi 2 e 3 è sufficiente che l'applicazione termini con un errore fatale, piuttosto che consentire le azioni non legittime.
+
+A questo scopo, è necessario che l'applicazione sia visualizzabile correttamente su un browser moderno (Firefox o Chrome). La grafica dell'applicazione non sarà oggetto di valutazione, ma dovrà essere possibile accedere alle varie sezioni dell'applicazione tramite link presenti nelle varie pagine.
+
+Durante questa fase, sarà utilizzato il profiler di Symfony per controllare la gestione del **N+1 Query problem**.
+
+### Analisi del database
+Verranno controllati i modelli, le migrazioni, e le fixtures. Sarà oggetto di valutazione:
+- la consistenza della struttura dei nomi delle tabelle e delle colonne;
+- la rispondenza della struttura e dei vincoli del database ai requisiti di funzionamento del progetto (vincoli di referenzialità, unicità).
+
+Non sarà valutata la velocità di esecuzione delle query né la presenza, assenza o bontà degli indici.
+Anche se sconsigliato in un ambiente di produzione, per l'esame non sarà considerato un errore l'utilizzo di colonne di tipo intero come identificativo per le entità.
+
+### Analisi del sorgente
+Verranno considerati:
+- la suddivisione del codice in classi e servizi semplici e coesi, similmente a quanto visto a lezione;
+- l'organizzazione delle classi nel namespace (e nel filesystem);
+- la scrittura di codice testabile (utilizzo di dipendenze e di constructor injection);
+- l'utilizzo di DTO e Form;
+- la possibilità o impossibilità di creare entità e value object (se necessari e se utilizzati) in stato invalido;
+- la struttura dei template twig (estensione ed eventuale suddivisione in parziali) e l'utilizzo del traduttore e di stringhe di traduzione (non è necessario che siano presenti più di una lingua);
+- l'utlizzo di Entity Repository;
+- l'impiego della paginazione, se necessaria.
+
+Non sarà richiesto:
+- di scrivere comandi da console;
+- di gestire autenticazione o autorizzazione.
+
+È consentito, ma non dovrebbe essere necessario, scaricare altri pacchetti o bundle tramite composer, a meno che questi non forniscano interamente una funzionalità che sarebbe oggetto di esame (ad esempio, l'utilizzo di [EasyAdmin](https://github.com/EasyCorp/EasyAdminBundle) non è consentito in sede di esame. Se in dubbio, contattare l'insegnante.
+
+La suddivisione del codice di gestione dei form in `Intent` (o `Command` o altro nome affine) e `IntentHandler` (o `CommandHandler` o altro nome affine), come vista a lezione, è facoltativa.
+
+### Analisi dei test
+Saranno eseguiti i test con `vendor/bin/phpunit` e saranno analizzati i loro sorgenti, prestando attenzione a:
+- separazione dei test in cartelle a seconda del tipo (unitario, integrazione);
+- presenza di un adeguato numero di test unitari e di integrazione;
+  Come detto a lezione, non c'è una percentuale di test coverage "esatta" da raggiungere. Al solo fine di dare una misura per aiutare ad orientarsi, una coverage intorno al 50% sarà considerata sufficiente.
+- assenza di test duplicati;
+- chiarezza del nome dei metodi di test;
+- utilizzo corretto dei mock / spie;
+
+Non è richiesto scrivere test funzionali né test end-to-end. Non è richiesto scrivere test per modelli o Value Object, a meno che non abbiano codice "importante" (ad esempio per imporre e mantenere regole di dominio). Non è richiesto testare i controller.
+
+### Commenti
+Nel caso lo riteniate necessario, perché avete speso del tempo a ragionare su un certo passaggio, o perché sentite che l'implementazione sia sufficientemente intricata da richiederlo, o magari per giustificare una scelta implementativa, potete inserire commenti (in Italiano o Inglese) a corredo del codice.
 
 # Comunicazioni con gli studenti
-In aggiunta all'indirizzo email dove è possibile contattare insegnante, è presente un gruppo telegram dove vengono condivisi eventuali aggiornamenti sul calendario delle lezioni e degli esami, link a risorse utilizzate durante le lezioni.
+In aggiunta all'indirizzo email dove è possibile contattare insegnante, è presente un gruppo telegram dove vengono condivisi eventuali aggiornamenti sul calendario delle lezioni e degli esami, porzioni di codice e link a risorse utilizzate durante le lezioni.
