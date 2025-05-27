@@ -1,5 +1,3 @@
-**NOTA BENE:** Questa pagina non è ancora completa.
-
 # Introduzione
 Questo repository viene utilizzato per l'esame di **Laboratorio di Ingegneria del Software** del corso di laurea in Programmazione e Gestione dei Sistemi Informatici (anno 2023/2024).
 
