@@ -76,7 +76,7 @@ Saranno eseguiti i test con `vendor/bin/phpunit` e saranno analizzati i loro sor
 - chiarezza del nome dei metodi di test;
 - utilizzo corretto dei mock e delle spie.
 
-Non è richiesto scrivere test funzionali né test end-to-end. Non è richiesto scrivere test per modelli o Value Object, a meno che non abbiano codice "importante" (ad esempio per imporre e mantenere regole di dominio). Non è richiesto testare i controller.
+Non è richiesto scrivere test funzionali né test end-to-end. Non è richiesto scrivere test per modelli o Value Object, a meno che non abbiano codice "importante" (ad esempio per imporre e mantenere regole di dominio). Non è richiesto testare i controller né le fixtures.
 
 ## Commenti
 Nel caso gli studenti lo ritengano necessario, perché hanno speso del tempo a ragionare su un certo passaggio, o perché sentono che l'implementazione sia sufficientemente intricata da richiederlo, o magari per giustificare una scelta implementativa, possono inserire commenti (in Italiano o Inglese) a corredo del codice.
